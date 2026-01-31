@@ -31,7 +31,7 @@ const Shop = () => {
       <motion.main className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
         <SidebarFilters filters={filters} setFilters={setFilters} />
 
-        <ProductGrid
+        <ProductGrid 
           filters={filters}
           searchQuery={searchQuery}
         />

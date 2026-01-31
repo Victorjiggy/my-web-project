@@ -1,126 +1,86 @@
 import React, { useState } from "react";
-import { FaHeart, FaWhatsapp, FaPhoneAlt, FaTimes, FaStar } from "react-icons/fa";
+import { motion } from "framer-motion";
+import ProductModal from "./ProductModal";
 
 const ProductCard = ({ product }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const phoneNumber = "2348012345678";
+  const [selectedVariant, setSelectedVariant] = useState(
+    product.variants?.[0] || null
+  );
+  const [open, setOpen] = useState(false);
 
-  const handleWhatsAppOrder = () => {
-    const message = `Hello! I’d like to order this product:\n\n🛍️ *${product.name}*\n💰 Price: ₦${product.price?.toLocaleString() || "N/A"}\n\nPlease confirm availability.`;
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
-  };
-
-  const handleCallNow = () => {
-    window.location.href = `tel:${phoneNumber}`;
-  };
-
-  const productImage = Array.isArray(product.img) ? product.img[0] : product.img || "/images/placeholder.jpg";
-  const specs = product.specs || {};
-  const rating = product.rating || 0;
-  const stock = product.stock || "Unavailable";
-  const price = product.price != null ? `₦${product.price.toLocaleString()}` : "Price N/A";
+  const image = product.image?.[0] || "/images/placeholder.jpg";
 
   return (
     <>
-      {/* Product Card */}
-      <div
-        className="bg-white rounded-lg shadow hover:-translate-y-1 transition-transform p-4 relative cursor-pointer"
-        onClick={() => setIsModalOpen(true)}
+      {/* ================= PRODUCT CARD ================= */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="bg-slate-500/60 rounded-2xl p-5 border border-slate-700 cursor-pointer hover:scale-[1.02] transition"
+        onClick={() => setOpen(true)}
       >
+        {/* Image */}
         <img
-          src={productImage}
+          src={image}
           alt={product.name}
-          className="w-full h-48 object-cover rounded-md"
+          className="w-full h-48 object-cover rounded-xl mb-4"
         />
-        <h3 className="mt-3 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">{product.name}</h3>
-        <p className="text-blue-400 mb-4">{price}</p>
-      </div>
 
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center px-4">
-          <div className="relative w-full max-w-6xl bg-[#0b0b0b] rounded-2xl shadow-2xl overflow-hidden max-h-[95vh]">
-            {/* Close Button */}
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 z-50 bg-black/60 hover:bg-red-600 p-2 rounded-full transition"
-            >
-              <FaTimes size={20} className="text-white" />
-            </button>
+        {/* Name */}
+        <h3 className="text-lg font-semibold text-white">
+          {product.name}
+        </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto max-h-[95vh]">
-              {/* LEFT – IMAGE + ACTIONS */}
-              <div className="p-6">
-                <img
-                  src={productImage}
-                  alt={product.name}
-                  className="w-full h-[320px] md:h-[420px] object-cover rounded-xl shadow-lg"
-                />
-                <div className="mt-6 grid grid-cols-2 gap-4 sticky bottom-4">
-                  <button
-                    onClick={handleWhatsAppOrder}
-                    className="bg-green-500 hover:bg-white hover:text-black hover:border border-black py-3 rounded-lg flex items-center justify-center gap-2 font-semibold transition"
-                  >
-                    <FaWhatsapp /> WhatsApp
-                  </button>
+        {/* Category */}
+        <p className="text-sm text-blue-800">
+          {product.category}
+        </p>
 
-                  <button
-                    onClick={handleCallNow}
-                    className="bg-blue-500 hover:bg-blue-400 py-3 rounded-lg flex items-center justify-center gap-2 font-semibold text-white transition"
-                  >
-                    <FaPhoneAlt /> Call Now
-                  </button>
-                </div>
-              </div>
+        {/* Variant Selector */}
+        {product.variants?.length > 0 && (
+          <select
+            className="mt-3 w-full bg-slate-700 rounded-lg px-3 py-2 text-white"
+            value={selectedVariant?.label}
+            onClick={(e) => e.stopPropagation()}
+            onChange={(e) =>
+              setSelectedVariant(
+                product.variants.find(
+                  (v) => v.label === e.target.value
+                )
+              )
+            }
+          >
+            {product.variants.map((v) => (
+              <option key={v.label} value={v.label}>
+                {v.label}
+              </option>
+            ))}
+          </select>
+        )}
 
-              {/* RIGHT – DETAILS */}
-              <div className="p-6 text-white">
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  {product.name}
-                </h2>
+        {/* Price */}
+        {selectedVariant && (
+          <p className="text-xl font-bold mt-3 text-red-400">
+            ₦{selectedVariant.price.toLocaleString()}
+          </p>
+        )}
 
-                <div className="flex flex-wrap items-center gap-4 mt-3">
-                  <span className="px-4 py-1 rounded-full text-sm bg-gray-800 text-green-400">
-                    {product.category || "Uncategorized"}
-                  </span>
+        {/* Stock */}
+        {product.stock && (
+          <p className="text-sm mt-1 text-white">
+            {product.stock}
+          </p>
+        )}
+      </motion.div>
 
-                  <span className="flex items-center text-yellow-400 font-medium">
-                    <FaStar className="mr-1" /> {rating}
-                  </span>
-                </div>
-
-                <p className="mt-5 text-gray-300 leading-relaxed">
-                  {product.description || "No description available."}
-                </p>
-
-                <p className="mt-3 font-semibold text-green-500">{stock}</p>
-
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                    Specifications
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {Object.entries(specs).length > 0 ? (
-                      Object.entries(specs).map(([key, value]) => (
-                        <div
-                          key={key}
-                          className="bg-gray-900/70 rounded-lg p-4 border border-gray-800"
-                        >
-                          <p className="text-sm uppercase text-gray-400">{key}</p>
-                          <p className="font-semibold text-white">{value}</p>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="text-gray-400">No specifications available.</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* ================= MODAL ================= */}
+      {open && (
+        <ProductModal
+          product={product}
+          variant={selectedVariant}
+          onClose={() => setOpen(false)}
+        />
       )}
     </>
   );

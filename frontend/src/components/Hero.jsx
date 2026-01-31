@@ -1,7 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Zap } from "lucide-react";
+import { 
+  ArrowRight,
+  Compass,
+  ShoppingBag,
+  Crown,
+  ShieldCheck,
+  Zap, } from "lucide-react";
 import videoBg2 from "../assets/pc.mp4";
 
 const slides = [
@@ -113,36 +119,60 @@ const Hero = () => {
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
 
+          <a href="#featuredproduct">
           <button className="px-6 py-3 bg-white/10 text-white rounded-full border border-white/20 hover:bg-white/20 transition">
-            View Catalog
+            Explore
           </button>
+          </a>
         </div>
 
         {/* Floating Cards */}
-        <div className="mt-14 mb-20">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              { name: "TVs", icon: "📺", color: "from-blue-500 to-cyan-500" },
-              { name: "Fridges", icon: "❄️", color: "from-purple-500 to-pink-500" },
-              { name: "AC Units", icon: "🌬️", color: "from-green-500 to-emerald-500" },
-              { name: "Washers", icon: "🌀", color: "from-orange-500 to-red-500" },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ y: -8, rotateY: 6, rotateX: 6 }}
-                className="relative"
-                style={{ perspective: 1000 }}
-              >
-                <div
-                  className={`p-4 sm:p-6 bg-gradient-to-br ${item.color} rounded-2xl shadow-xl`}
-                >
-                  <div className="text-2xl sm:text-4xl mb-2">{item.icon}</div>
-                  <div className="text-white text-xs sm:text-base">{item.name}</div>
-                </div>
-              </motion.div>
-            ))}
+        {/* Floating Cards */}
+          <div className="mt-14 mb-20">
+  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+    {[
+      {
+        name: "Explore",
+        icon: <Compass className="w-8 h-8 sm:w-10 sm:h-10" />,
+        color: "from-blue-500 to-cyan-500",
+      },
+      {
+        name: "Shop",
+        icon: <ShoppingBag className="w-8 h-8 sm:w-10 sm:h-10" />,
+        color: "from-green-500 to-emerald-500",
+      },
+      {
+        name: "Exclusive",
+        icon: <Crown className="w-8 h-8 sm:w-10 sm:h-10" />,
+        color: "from-purple-500 to-pink-500",
+      },
+      {
+        name: "Warranty",
+        icon: <ShieldCheck className="w-8 h-8 sm:w-10 sm:h-10" />,
+        color: "from-orange-500 to-red-500",
+      },
+    ].map((item, index) => (
+      <motion.div
+        key={index}
+        whileHover={{ y: -8, rotateY: 6, rotateX: 6 }}
+        className="relative"
+        style={{ perspective: 1000 }}
+      >
+        <div
+          className={`p-4 sm:p-6 bg-gradient-to-br ${item.color}
+          rounded-2xl shadow-xl flex flex-col items-center justify-center
+          text-white`}
+        >
+          {item.icon}
+          <div className="mt-2 text-xs sm:text-base font-semibold">
+            {item.name}
           </div>
         </div>
+      </motion.div>
+    ))}
+  </div>
+          </div>
+
       </div>
 
       {/* Volume Button */}

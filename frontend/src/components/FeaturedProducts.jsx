@@ -140,7 +140,7 @@ function FeaturedProducts() {
   return (
     <>
       {/* PRODUCT GRID */}
-      <section className="container mx-auto px-6 py-12">
+      <section className="container mx-auto px-6 py-12" id="featuredproduct">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl bg-gradient-to-r from-red-400 via-purple-600 to-pink-700 bg-clip-text text-transparent mb-4">
             Featured Products

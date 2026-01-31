@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import luxStore from "../assets/ChatGPT Image Aug 27, 2025, 02_56_39 AM.png";
 import image from "../assets/Midea.webp";
@@ -23,7 +23,10 @@ const brands = [
   image8,
 ];
 
-const TeamSection = () => (
+const TeamSection = () => {
+  const [showMore, setShowMore] = useState(false);
+
+  return (
   <section className="relative py-24 px-4  overflow-hidden">
     
     {/* MAIN CONTENT */}
@@ -49,37 +52,61 @@ const TeamSection = () => (
       </motion.div>
 
       {/* TEXT */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
+       <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
+      viewport={{ once: true }}
+    >
+      <h2 className="text-3xl sm:text-4xl md:text-5xl mb-6 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+        Mr. Jude Chukwuemeka <br />(OWNER)
+      </h2>
+
+      {/* Paragraph 1 */}
+      <p className="text-gray-700 text-base sm:text-lg mb-4">
+        Mr. Jude Chukwuemeka is the founder and owner of Jamvacc Electronic, a
+        leading electronics distribution company known for reliability, quality,
+        and excellence in service. Through vision, hard work, and consistency,
+        Mr. Chukwuemeka has built Jamvacc Electronic into the number one
+        distributor of a wide range of electronics.
+      </p>
+
+      {/* Paragraph 2 */}
+      <p className="text-gray-700 text-base sm:text-lg mb-4">
+        Driven by a passion for innovation and customer satisfaction, Mr.
+        Chukwuemeka established Jamvacc Electronic with the goal of making
+        high-quality electronics accessible and affordable. Under his leadership,
+        the company has grown steadily, earning a strong reputation for trust and
+        dependability.
+      </p>
+
+      {/* Hidden content */}
+      {showMore && (
+        <>
+          <p className="text-gray-700 text-base sm:text-lg mb-4">
+            Beyond his professional achievements, Mr. Jude Chukwuemeka is a
+            devoted family man. He is happily married to his wife, Mrs. Alice
+            Chukwuemeka, and together they are blessed with four children. His
+            family remains a strong source of inspiration and support.
+          </p>
+
+          <p className="text-gray-700 text-base sm:text-lg">
+            Today, Jamvacc Electronic continues to expand its reach, partnering
+            with top electronics brands and setting industry standards in
+            distribution and customer service. Mr. Jude Chukwuemeka remains
+            committed to growth and innovation.
+          </p>
+        </>
+      )}
+
+      {/* Toggle Button */}
+      <button
+        onClick={() => setShowMore(!showMore)}
+        className="mt-4 text-blue-600 font-semibold hover:underline"
       >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl  mb-6 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-          Creating Beautiful Spaces Since 2010
-        </h2>
-
-        <p className="text-gray-700 text-base sm:text-lg mb-4">
-          LuxeLiving was founded with a simple mission: to help people create homes that reflect
-          their personal style and provide comfort and inspiration every day.
-        </p>
-
-        <p className="text-gray-700 text-base sm:text-lg mb-4">
-          Our journey began in a small workshop where we crafted custom furniture pieces for local
-          clients. Word of our quality and attention to detail spread, and soon we were serving
-          customers across the country.
-        </p>
-
-        <p className="text-gray-700 text-base sm:text-lg mb-4">
-          Today, we curate collections from artisans around the world, bringing together the finest
-          materials, craftsmanship, and design to create pieces that stand the test of time.
-        </p>
-
-        <p className="text-gray-700 text-base sm:text-lg">
-          We believe your home should be a sanctuary — a place that nurtures you and tells your unique
-          story. Every piece in our collection is chosen with this philosophy in mind.
-        </p>
-      </motion.div>
+        {showMore ? "See less" : "See more"}
+      </button>
+    </motion.div>
     </div>
 
     {/* BRANDS SECTION */}
@@ -122,5 +149,6 @@ const TeamSection = () => (
     </div>
   </section>
 );
+};
 
 export default TeamSection;

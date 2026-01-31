@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect} from 'react';
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
 import { motion, useScroll, useTransform } from "framer-motion";
 import Navbar from './components/Navbar';
@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Midea from './pages/Midea';
 import Pana from './pages/Pana';
 import Bruhm  from './pages/Bruhm';
+import Royal from './pages/royal';
 import Shop from './pages/Shop';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -28,6 +29,8 @@ export default function App() {
           <Route path ="/bruhm" element={<Bruhm />} />
            <Route path ="/midea" element={<Midea />} />
            <Route path ="/pana" element={<Pana />} /> 
+           <Route path ="/royal" element={<Royal />} /> 
+           
         </Routes>
       <Footer />
     </Router>

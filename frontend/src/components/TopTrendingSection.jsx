@@ -1,4 +1,6 @@
 import React from "react";
+import image from "../assets/download (1).webp"
+import image1 from "../assets/WhatsApp Image 2025-12-31 at 01.30.53 (1).jpeg"
 
 const products = {
   topSelling: [
@@ -7,9 +9,9 @@ const products = {
     { name: "HD Smart CCTV Camera", price: "$180", img: "/images/cctv.jpg" },
   ],
   trending: [
-    { name: "Smart Watch", price: "$250", img: "/images/smartwatch.jpg" },
-    { name: "Wireless Keyboard & Mouse", price: "$80", img: "/images/keyboard.jpg" },
-    { name: "Portable SSD 1TB", price: "$150", img: "/images/ssd.jpg" },
+    { name: "Midea Inverter AC 1.5 HP", price: "₦425,000", img:[image] },
+    { name: "Midea Inverter AC 1 HP", price: "₦400,000", img:[image1] },
+    { name: "", price: "$150", img: "/images/ssd.jpg" },
   ],
 };
 

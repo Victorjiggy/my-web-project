@@ -76,7 +76,7 @@ const PromoBanners = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl bg-gradient-to-r from-red-500 via-purple-600 to-pink-700 bg-clip-text text-transparent mb-4">
-            Explore Our Categories
+            Product Categories
           </h2>
           <p className="text-xl text-black">
             Premium appliances for every home
@@ -115,7 +115,7 @@ const PromoBanners = () => {
                 <h3 className="text-2xl stroke-black bg-gradient-to-r from-purple-500 via-red-300 to-green-900 bg-clip-text text-transparent mb-2">
                   {category.name}
                 </h3>
-                <p className="text-gray-400 mb-4">
+                <p className="text-white mb-4">
                   {category.description}
                 </p>
 

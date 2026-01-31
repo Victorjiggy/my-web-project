@@ -7,8 +7,10 @@ const brands = [
   { name: "Midea", link: "/midea" },
   { name: "Bruhm", link: "/bruhm" },
   { name: "Panasonic", link: "/pana" },
-  { name: "Etec", link: "/brands/etec" },
+  { name: "Royal", link: "/royal" },
+  { name: "Kenstar", link: "/kenstar" },
   { name: "AEON", link: "/brands/aeon" },
+  { name: "Other Brands", link: "/other" },
 ];
 
 const Navbar = () => {
@@ -55,12 +57,12 @@ const Navbar = () => {
             </span>
 
             <div
-              className={`absolute left-1/2 -translate-x-1/2 top-full mt-4 w-[90vw] p-6 ml-10 bg-black rounded-2xl shadow-2xl transition-all duration-300 origin-top ${
+              className={`absolute left-1/2 -translate-x-1/2 top-full mt-4 w-[90vw] p-6 ml-10 bg-blue-100 rounded-2xl shadow-2xl transition-all duration-300 origin-top ${
                 brandsOpen ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"
               }`}
               style={{ perspective: "1200px" }}
             >
-              <div className="flex gap-6 flex-wrap">
+              <div className="flex gap-3 flex-wrap">
                 {brands.map((brand) => (
                   <NavLink key={brand.name} to={brand.link} className="group">
                     <div className="relative p-6 rounded-2xl bg-white shadow-xl transform transition-all duration-300 hover:-translate-y-3 hover:rotate-x-6 hover:rotate-y-6" style={{ transformStyle: "preserve-3d" }}>
@@ -93,7 +95,7 @@ const Navbar = () => {
           </form>
 
           {/* Hamburger */}
-          <button className="md:hidden text-gray-700 text-2xl focus:outline-none" onClick={() => setMenuOpen(!menuOpen)}>
+          <button className="md:hidden ml-[90%] text-gray-700 text-2xl focus:outline-none" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <FaTimes className="hover:text-red-700" /> : <FaBars className="hover:text-blue-700" />}
           </button>
         </div>
